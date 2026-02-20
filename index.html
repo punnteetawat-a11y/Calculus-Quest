@@ -4,16 +4,125 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculus Quest</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 15px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background-color: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #764ba2;
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <h1>Calculus Quest</h1>
+        <div class="question" id="question">Loading question...</div>
+        <div id="options"></div>
+        <p id="result"></p>
+    </div>
+
     <script>
-        // Your JavaScript code here
-        const options = [...]; // Some options array
-        const index = ...; // Your index
-        const btn = document.createElement('button');
-        const opt = options[index];
-        btn.innerHTML=opt; // Changed from bn.innerHTML=opt;
-        btn.onclick=()=>checkAnswer(index); // Changed from bn.onclick=()=>checkAnswer(index);
+        // Sample questions data
+        const questions = [
+            {
+                question: "What is the derivative of x²?",
+                options: ["2x", "x", "2", "x²"],
+                correct: 0
+            },
+            {
+                question: "What is the integral of 2x?",
+                options: ["x²", "2x²", "x² + C", "2x + C"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function displayQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question').textContent = q.question;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = questions[currentQuestion];
+            const resultDiv = document.getElementById('result');
+            
+            if (selectedIndex === q.correct) {
+                score++;
+                resultDiv.textContent = '✓ Correct!';
+                resultDiv.style.color = 'green';
+            } else {
+                resultDiv.textContent = '✗ Incorrect! The correct answer is: ' + q.options[q.correct];
+                resultDiv.style.color = 'red';
+            }
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    resultDiv.textContent = '';
+                    displayQuestion();
+                } else {
+                    resultDiv.textContent = `Quiz Complete! You scored ${score}/${questions.length}`;
+                    resultDiv.style.color = '#667eea';
+                }
+            }, 2000);
+        }
+
+        // Load the first question
+        displayQuestion();
     </script>
 </body>
 </html>
